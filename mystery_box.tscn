@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://b0mbox000001"]
+
+[ext_resource type="Script" uid="uid://c2bqaa081hhq6" path="res://MysteryBox.cs" id="1_mb"]
+
+[node name="MysteryBox" type="Node2D"]
+script = ExtResource("1_mb")
+Cost = 950

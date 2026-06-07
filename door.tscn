@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b0door000001"]
+
+[ext_resource type="Script" uid="uid://ci82synpmtq8o" path="res://Door.cs" id="1_door"]
+
+[node name="Door" type="Node2D"]
+script = ExtResource("1_door")
+BlockerSize = Vector2(40, 100)
+Cost = 750
+DoorLabel = "Open Door"

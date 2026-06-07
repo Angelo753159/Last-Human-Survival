@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://lgc378v0difv"]
+
+[ext_resource type="PackedScene" uid="uid://yc5t3vp1pj10"   path="res://player.tscn"       id="1_player"]
+[ext_resource type="PackedScene" uid="uid://bolodsplnqnqu"   path="res://addons/virtual_joystick/virtual_joystick.tscn" id="2_joy"]
+[ext_resource type="PackedScene" uid="uid://b0hud000001"     path="res://hud.tscn"          id="3_hud"]
+[ext_resource type="Script"      uid="uid://cfmlpf6bdy188"      path="res://WaveManager.cs"    id="4_wvm"]
+[ext_resource type="PackedScene" uid="uid://b00mbie00001"    path="res://zombie.tscn"       id="5_zmb"]
+[ext_resource type="Script"      uid="uid://emly34bsv18t"      path="res://GameMap.cs"        id="6_map"]
+[ext_resource type="PackedScene" uid="uid://b0door000001"    path="res://door.tscn"         id="7_door"]
+[ext_resource type="PackedScene" uid="uid://b0wwpn000001"    path="res://wall_weapon.tscn"  id="8_ww"]
+[ext_resource type="PackedScene" uid="uid://b0mbox000001"    path="res://mystery_box.tscn"  id="9_mb"]
+[ext_resource type="PackedScene" uid="uid://b0ztank00001"    path="res://zombie_tank.tscn"  id="10_tank"]
+[ext_resource type="PackedScene" path="res://perk_machine.tscn"  id="11_pm"]
+[ext_resource type="Script"      path="res://AudioManager.cs"    id="13_audio"]
+[ext_resource type="Script"      path="res://SwitchSpawner.cs"   id="16_ss"]
+[ext_resource type="Script"      path="res://PerkSpawner.cs"     id="17_ps"]
+[ext_resource type="Script"      path="res://UITheme.cs"         id="20_theme"]
+[ext_resource type="Script"      path="res://GrenadeButton.cs"   id="21_gb"]
+[ext_resource type="Script"      path="res://KnifeButton.cs"     id="22_kb"]
+[ext_resource type="Script"      path="res://ReloadButton.cs"    id="23_rb"]
+[ext_resource type="Script"      path="res://SwapButton.cs"      id="24_sb"]
+
+[node name="Main" type="Node2D"]
+
+[node name="AudioManager" type="Node" parent="."]
+script = ExtResource("13_audio")
+
+[node name="GameMap" type="Node2D" parent="."]
+script = ExtResource("6_map")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(960, 1300)
+
+[node name="WaveManager" type="Node" parent="."]
+script = ExtResource("4_wvm")
+ZombieScene = ExtResource("5_zmb")
+ZombieTankScene = ExtResource("10_tank")
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="SwitchSpawner" type="Node2D" parent="."]
+script = ExtResource("16_ss")
+
+[node name="PerkSpawner" type="Node2D" parent="."]
+script = ExtResource("17_ps")
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="UITheme" type="Node" parent="UI"]
+script = ExtResource("20_theme")
+
+[node name="LeftJoystick" parent="UI" instance=ExtResource("2_joy")]
+offset_left = 160.0
+offset_top = 880.0
+offset_right = 160.0
+offset_bottom = 880.0
+modulate = Color(1, 1, 1, 0.45)
+mode = 0
+dynamic_area_left_margin = 0.0
+dynamic_area_top_margin = 0.4
+dynamic_area_right_margin = 0.5
+dynamic_area_bottom_margin = 1.0
+action_enabled = true
+action_left = &"ui_left"
+action_right = &"ui_right"
+action_up = &"ui_up"
+action_down = &"ui_down"
+
+[node name="GrenadeButton" type="Button" parent="UI"]
+offset_left = 1660.0
+offset_top = 530.0
+offset_right = 1770.0
+offset_bottom = 620.0
+custom_minimum_size = Vector2(110, 90)
+script = ExtResource("21_gb")
+
+[node name="SwapButton" type="Button" parent="UI"]
+offset_left = 1790.0
+offset_top = 530.0
+offset_right = 1900.0
+offset_bottom = 620.0
+custom_minimum_size = Vector2(110, 90)
+script = ExtResource("24_sb")
+
+[node name="ReloadButton" type="Button" parent="UI"]
+offset_left = 1790.0
+offset_top = 645.0
+offset_right = 1900.0
+offset_bottom = 735.0
+custom_minimum_size = Vector2(110, 90)
+script = ExtResource("23_rb")
+
+[node name="KnifeButton" type="Button" parent="UI"]
+offset_left = 1660.0
+offset_top = 645.0
+offset_right = 1770.0
+offset_bottom = 735.0
+custom_minimum_size = Vector2(110, 90)
+script = ExtResource("22_kb")
+
+[node name="RightJoystick" parent="UI" instance=ExtResource("2_joy") groups=["aim_joystick"]]
+offset_left = 1760.0
+offset_top = 880.0
+offset_right = 1760.0
+offset_bottom = 880.0
+modulate = Color(1, 1, 1, 0.45)
+mode = 0
+dynamic_area_left_margin = 0.5
+dynamic_area_top_margin = 0.4
+dynamic_area_right_margin = 1.0
+dynamic_area_bottom_margin = 1.0
+action_enabled = false
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="SP_R1_C" type="Marker2D" parent="SpawnPoints" groups=["spawn_point"]]
+position = Vector2(960, 860)
+
+[node name="SP_R1_L" type="Marker2D" parent="SpawnPoints" groups=["spawn_point"]]
+position = Vector2(850, 740)
+
+[node name="SP_R1_R" type="Marker2D" parent="SpawnPoints" groups=["spawn_point"]]
+position = Vector2(1070, 960)
+
+[node name="SP_R2_T" type="Marker2D" parent="SpawnPoints" groups=["spawn_room_east"]]
+position = Vector2(960, 100)
+
+[node name="SP_R2_M" type="Marker2D" parent="SpawnPoints" groups=["spawn_room_east"]]
+position = Vector2(960, 380)
+
+[node name="SP_R3_M" type="Marker2D" parent="SpawnPoints" groups=["spawn_room_south"]]
+position = Vector2(960, 1350)
+
+[node name="SP_R3_B" type="Marker2D" parent="SpawnPoints" groups=["spawn_room_south"]]
+position = Vector2(960, 1620)
+
+[node name="SP_R4_L" type="Marker2D" parent="SpawnPoints" groups=["spawn_room_r4"]]
+position = Vector2(120, 860)
+
+[node name="SP_R4_R" type="Marker2D" parent="SpawnPoints" groups=["spawn_room_r4"]]
+position = Vector2(580, 860)
+
+[node name="SP_R5_L" type="Marker2D" parent="SpawnPoints" groups=["spawn_room_r5"]]
+position = Vector2(1320, 860)
+
+[node name="SP_R5_R" type="Marker2D" parent="SpawnPoints" groups=["spawn_room_r5"]]
+position = Vector2(1780, 860)

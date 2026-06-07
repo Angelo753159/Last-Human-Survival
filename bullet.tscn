@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://b0bullet00001"]
+
+[ext_resource type="Script" uid="uid://202r82wu0412" path="res://Bullet.cs" id="1_blt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 5.0
+
+[node name="Bullet" type="Area2D"]
+collision_layer = 4
+collision_mask = 10
+monitoring = true
+monitorable = false
+script = ExtResource("1_blt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_1")
+
+[node name="Trail" type="Line2D" parent="."]
+points = PackedVector2Array(-14, 0, 6, 0)
+width = 3.5
+default_color = Color(1, 0.85, 0.1, 1)
+
+[node name="Glow" type="Line2D" parent="."]
+points = PackedVector2Array(-10, 0, 4, 0)
+width = 7.0
+default_color = Color(1, 0.95, 0.5, 0.35)

@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://yc5t3vp1pj10"]
+
+[ext_resource type="Script" uid="uid://c262c5xvf2yd0" path="res://Player.cs" id="1_4flbx"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1"]
+radius = 16.0
+height = 36.0
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+collision_layer = 1
+collision_mask = 10
+z_index = 10
+script = ExtResource("1_4flbx")
+
+[node name="Shadow" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-16, 8, 16, 8, 14, 14, -14, 14)
+color = Color(0, 0, 0, 0.3)
+z_index = -1
+
+[node name="Body" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-20, -14, 22, 0, -20, 14, -7, 0)
+color = Color(0.15, 0.45, 0.9, 1)
+
+[node name="BodyHighlight" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-18, -10, 8, -3, -6, -3)
+color = Color(0.35, 0.65, 1, 0.4)
+
+[node name="Head" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-8, -9, 6, -9, 6, 5, -8, 5)
+color = Color(0.85, 0.7, 0.55, 1)
+
+[node name="GunBarrel" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(6, -3, 30, -3, 30, 3, 6, 3)
+color = Color(0.5, 0.55, 0.6, 1)
+
+[node name="GunHandle" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(4, 2, 12, 2, 12, 10, 4, 10)
+color = Color(0.35, 0.3, 0.25, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_1")
+
+[node name="GunPoint" type="Marker2D" parent="."]
+position = Vector2(30, 0)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(2, 2)
+limit_left = 40
+limit_top = 40
+limit_right = 960
+limit_bottom = 540
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0

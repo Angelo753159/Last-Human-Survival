@@ -1,0 +1,470 @@
+[gd_scene format=3 uid="uid://b0hud000001"]
+
+[ext_resource type="Script" uid="uid://qj4pfgwaujji" path="res://HUD.cs" id="1_hud"]
+[ext_resource type="Script" uid="uid://jax1t4drc2ke" path="res://MiniMap.cs" id="2_minimap"]
+[ext_resource type="Script" path="res://GrenadeIcon.cs" id="3_gi"]
+[ext_resource type="Script" path="res://PauseButton.cs" id="4_pb"]
+
+[sub_resource type="StyleBoxFlat" id="SB_PauseBtn"]
+bg_color = Color(0, 0, 0, 0.92)
+border_color = Color(0.55, 0.55, 0.55, 0.60)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="SB_PauseBtnHov"]
+bg_color = Color(0.12, 0.12, 0.12, 0.96)
+border_color = Color(0.80, 0.80, 0.80, 0.90)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="SB_Overlay"]
+bg_color = Color(0.02, 0.02, 0.04, 0.86)
+
+[sub_resource type="StyleBoxFlat" id="SB_PaPBG"]
+bg_color = Color(0.03, 0.01, 0.07, 0.94)
+border_color = Color(0.42, 0.08, 0.75, 0.55)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+
+[sub_resource type="StyleBoxFlat" id="SB_MenuBtn"]
+bg_color = Color(0.07, 0.07, 0.13, 0.88)
+border_color = Color(0.35, 0.35, 0.52, 0.60)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="SB_MenuBtnHov"]
+bg_color = Color(0.13, 0.13, 0.24, 0.94)
+border_color = Color(0.60, 0.60, 0.82, 0.80)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="SB_PaPBtn"]
+bg_color = Color(0.20, 0.04, 0.38, 0.90)
+border_color = Color(0.65, 0.20, 1.00, 0.82)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="SB_PaPBtnHov"]
+bg_color = Color(0.32, 0.08, 0.56, 0.96)
+border_color = Color(0.82, 0.42, 1.00, 1.00)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="SB_Interact"]
+bg_color = Color(0.05, 0.10, 0.05, 0.88)
+border_color = Color(0.28, 0.78, 0.28, 0.72)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="SB_SettingsPanel"]
+bg_color = Color(0.04, 0.04, 0.08, 0.92)
+border_color = Color(0.30, 0.30, 0.46, 0.50)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="HUD" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_hud")
+
+[node name="DamageFlash" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.8, 0, 0, 0)
+z_index = 10
+mouse_filter = 2
+
+[node name="WaveStatusLabel" type="Label" parent="."]
+visible = false
+offset_left = 480.0
+offset_top = 440.0
+offset_right = 1440.0
+offset_bottom = 540.0
+horizontal_alignment = 1
+text = "— Round 1 —"
+theme_override_font_sizes/font_size = 60
+theme_override_colors/font_color = Color(1, 1, 0.5, 0.92)
+
+[node name="PowerUpLabel" type="Label" parent="."]
+visible = false
+offset_left = 600.0
+offset_top = 68.0
+offset_right = 1320.0
+offset_bottom = 108.0
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 30
+
+[node name="PauseButton" type="Button" parent="."]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 70.0
+offset_bottom = 66.0
+script = ExtResource("4_pb")
+
+[node name="RoundLabel" type="Label" parent="."]
+offset_left = 820.0
+offset_top = 12.0
+offset_right = 1100.0
+offset_bottom = 56.0
+horizontal_alignment = 1
+text = "Round 0"
+theme_override_font_sizes/font_size = 28
+
+[node name="PointsLabel" type="Label" parent="."]
+offset_left = 1548.0
+offset_top = 12.0
+offset_right = 1912.0
+offset_bottom = 56.0
+horizontal_alignment = 2
+text = "$ 0"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.3, 1, 0.4, 1)
+
+[node name="SecondaryLabel" type="Label" parent="."]
+visible = false
+offset_left = 8.0
+offset_top = 72.0
+offset_right = 480.0
+offset_bottom = 96.0
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.65, 0.65, 0.65, 1)
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+offset_left = 8.0
+offset_top = 100.0
+offset_right = 248.0
+offset_bottom = 116.0
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="WeaponLabel" type="Label" parent="."]
+offset_left = 8.0
+offset_top = 120.0
+offset_right = 260.0
+offset_bottom = 146.0
+text = "Pistol"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.85, 0.85, 0.3, 1)
+
+[node name="AmmoLabel" type="Label" parent="."]
+offset_left = 8.0
+offset_top = 150.0
+offset_right = 260.0
+offset_bottom = 178.0
+text = "8 | 48"
+theme_override_font_sizes/font_size = 22
+
+[node name="ReloadLabel" type="Label" parent="."]
+visible = false
+offset_left = 8.0
+offset_top = 182.0
+offset_right = 360.0
+offset_bottom = 206.0
+text = "[ RELOADING... ]"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.55, 0.1, 1)
+
+[node name="PerkBar" type="HBoxContainer" parent="."]
+offset_left = 8.0
+offset_top = 210.0
+offset_right = 400.0
+offset_bottom = 230.0
+theme_override_constants/separation = 8
+
+[node name="JuggerIcon" type="Label" parent="PerkBar"]
+visible = false
+text = "[JUG]"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.85, 0.12, 0.12, 1)
+
+[node name="SpeedIcon" type="Label" parent="PerkBar"]
+visible = false
+text = "[SPC]"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.1, 0.6, 0.9, 1)
+
+[node name="DoubleTapIcon" type="Label" parent="PerkBar"]
+visible = false
+text = "[DBL]"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.9, 0.6, 0.1, 1)
+
+[node name="StaminIcon" type="Label" parent="PerkBar"]
+visible = false
+text = "[STM]"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.15, 0.8, 0.25, 1)
+
+[node name="GrenadeIcon" type="Control" parent="."]
+offset_left = 8.0
+offset_top = 234.0
+offset_right = 32.0
+offset_bottom = 258.0
+mouse_filter = 2
+script = ExtResource("3_gi")
+
+[node name="GrenadeLabel" type="Label" parent="."]
+offset_left = 36.0
+offset_top = 234.0
+offset_right = 200.0
+offset_bottom = 256.0
+text = "3"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.75, 0.15, 1)
+
+[node name="InteractButton" type="Button" parent="."]
+visible = false
+offset_left = 760.0
+offset_top = 700.0
+offset_right = 1160.0
+offset_bottom = 768.0
+text = "BUY"
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("SB_Interact")
+theme_override_styles/hover = SubResource("SB_MenuBtnHov")
+theme_override_colors/font_color = Color(0.7, 1, 0.7, 1)
+
+[node name="MiniMap" type="Control" parent="."]
+offset_left = 850.0
+offset_top = 870.0
+offset_right = 1070.0
+offset_bottom = 1068.0
+script = ExtResource("2_minimap")
+
+[node name="PauseOverlay" type="Panel" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+process_mode = 3
+z_index = 50
+theme_override_styles/panel = SubResource("SB_Overlay")
+
+[node name="PauseTitle" type="Label" parent="PauseOverlay"]
+offset_left = 580.0
+offset_top = 240.0
+offset_right = 1340.0
+offset_bottom = 308.0
+horizontal_alignment = 1
+text = "PAUSED"
+theme_override_font_sizes/font_size = 58
+theme_override_colors/font_color = Color(0.90, 0.90, 1.0, 1)
+
+[node name="ResumeButton" type="Button" parent="PauseOverlay"]
+offset_left = 660.0
+offset_top = 338.0
+offset_right = 1260.0
+offset_bottom = 414.0
+text = "▶  RESUME"
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("SB_MenuBtn")
+theme_override_styles/hover = SubResource("SB_MenuBtnHov")
+theme_override_styles/pressed = SubResource("SB_MenuBtn")
+theme_override_colors/font_color = Color(0.82, 1, 0.82, 1)
+
+[node name="SettingsButton" type="Button" parent="PauseOverlay"]
+offset_left = 660.0
+offset_top = 428.0
+offset_right = 1260.0
+offset_bottom = 504.0
+text = "⚙  SETTINGS"
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("SB_MenuBtn")
+theme_override_styles/hover = SubResource("SB_MenuBtnHov")
+theme_override_styles/pressed = SubResource("SB_MenuBtn")
+theme_override_colors/font_color = Color(0.82, 0.82, 1, 1)
+
+[node name="HomeButton" type="Button" parent="PauseOverlay"]
+offset_left = 660.0
+offset_top = 518.0
+offset_right = 1260.0
+offset_bottom = 594.0
+text = "⌂  MAIN MENU"
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("SB_MenuBtn")
+theme_override_styles/hover = SubResource("SB_MenuBtnHov")
+theme_override_styles/pressed = SubResource("SB_MenuBtn")
+theme_override_colors/font_color = Color(1, 0.82, 0.82, 1)
+
+[node name="SettingsPanel" type="Panel" parent="PauseOverlay"]
+visible = false
+process_mode = 3
+offset_left = 460.0
+offset_top = 200.0
+offset_right = 1460.0
+offset_bottom = 780.0
+theme_override_styles/panel = SubResource("SB_SettingsPanel")
+
+[node name="SettingsTitle" type="Label" parent="PauseOverlay/SettingsPanel"]
+offset_left = 0.0
+offset_top = 32.0
+offset_right = 1000.0
+offset_bottom = 90.0
+horizontal_alignment = 1
+text = "SETTINGS"
+theme_override_font_sizes/font_size = 40
+theme_override_colors/font_color = Color(0.88, 0.88, 1, 1)
+
+[node name="MusicLabel" type="Label" parent="PauseOverlay/SettingsPanel"]
+offset_left = 80.0
+offset_top = 136.0
+offset_right = 500.0
+offset_bottom = 166.0
+text = "🎵  Music"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.78, 0.78, 0.92, 1)
+
+[node name="MusicSlider" type="HSlider" parent="PauseOverlay/SettingsPanel"]
+process_mode = 3
+offset_left = 80.0
+offset_top = 170.0
+offset_right = 920.0
+offset_bottom = 204.0
+min_value = 0.0
+max_value = 1.0
+step = 0.01
+value = 0.8
+
+[node name="SfxLabel" type="Label" parent="PauseOverlay/SettingsPanel"]
+offset_left = 80.0
+offset_top = 236.0
+offset_right = 500.0
+offset_bottom = 266.0
+text = "🔊  Sound Effects"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.78, 0.78, 0.92, 1)
+
+[node name="SfxSlider" type="HSlider" parent="PauseOverlay/SettingsPanel"]
+process_mode = 3
+offset_left = 80.0
+offset_top = 270.0
+offset_right = 920.0
+offset_bottom = 304.0
+min_value = 0.0
+max_value = 1.0
+step = 0.01
+value = 0.9
+
+[node name="BackButton" type="Button" parent="PauseOverlay/SettingsPanel"]
+process_mode = 3
+offset_left = 280.0
+offset_top = 490.0
+offset_right = 720.0
+offset_bottom = 556.0
+text = "← Back"
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("SB_MenuBtn")
+theme_override_styles/hover = SubResource("SB_MenuBtnHov")
+theme_override_styles/pressed = SubResource("SB_MenuBtn")
+theme_override_colors/font_color = Color(0.85, 0.85, 1, 1)
+
+[node name="PaPOverlay" type="Panel" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+process_mode = 3
+z_index = 60
+theme_override_styles/panel = SubResource("SB_PaPBG")
+
+[node name="PaPTitle" type="Label" parent="PaPOverlay"]
+offset_left = 320.0
+offset_top = 110.0
+offset_right = 1600.0
+offset_bottom = 186.0
+horizontal_alignment = 1
+text = "PACK-A-PUNCH CHAMBER"
+theme_override_font_sizes/font_size = 52
+theme_override_colors/font_color = Color(0.78, 0.45, 1.0, 1)
+
+[node name="PaPSubtitle" type="Label" parent="PaPOverlay"]
+offset_left = 520.0
+offset_top = 196.0
+offset_right = 1400.0
+offset_bottom = 230.0
+horizontal_alignment = 1
+text = "Upgrade your weapon to make it devastating"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.55, 0.32, 0.78, 1)
+
+[node name="PaPStatusLabel" type="Label" parent="PaPOverlay"]
+offset_left = 520.0
+offset_top = 260.0
+offset_right = 1400.0
+offset_bottom = 300.0
+horizontal_alignment = 1
+text = ""
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 0.72, 0.25, 1)
+
+[node name="PaPUpgradeButton" type="Button" parent="PaPOverlay"]
+offset_left = 580.0
+offset_top = 318.0
+offset_right = 1340.0
+offset_bottom = 410.0
+text = "UPGRADE  [5000$]"
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("SB_PaPBtn")
+theme_override_styles/hover = SubResource("SB_PaPBtnHov")
+theme_override_styles/pressed = SubResource("SB_PaPBtn")
+theme_override_colors/font_color = Color(0.90, 0.70, 1, 1)
+
+[node name="PaPExitButton" type="Button" parent="PaPOverlay"]
+offset_left = 700.0
+offset_top = 860.0
+offset_right = 1220.0
+offset_bottom = 936.0
+text = "↩  EXIT ROOM"
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("SB_MenuBtn")
+theme_override_styles/hover = SubResource("SB_MenuBtnHov")
+theme_override_styles/pressed = SubResource("SB_MenuBtn")
+theme_override_colors/font_color = Color(0.85, 0.85, 1, 1)

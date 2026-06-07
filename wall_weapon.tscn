@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b0wwpn000001"]
+
+[ext_resource type="Script" uid="uid://df4ch32rnao6m" path="res://WallWeapon.cs" id="1_ww"]
+
+[node name="WallWeapon" type="Node2D"]
+script = ExtResource("1_ww")
+Weapon = 0
+BuyCost = 1500

@@ -1,0 +1,474 @@
+[gd_scene format=3 uid="uid://bj5i4bllf6ynm"]
+
+[ext_resource type="Script" uid="uid://buxsd75sf3emh" path="res://MainMenu.cs" id="1_menu"]
+[ext_resource type="Script" uid="uid://bun2ltoiwg82s" path="res://AudioManager.cs" id="2_audio"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_BtnRed_N"]
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
+bg_color = Color(0.16, 0.04, 0.04, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.72, 0.08, 0.08, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_BtnRed_P"]
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
+bg_color = Color(0.07, 0.02, 0.02, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5, 0.05, 0.05, 0.85)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_BtnRed_H"]
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
+bg_color = Color(0.3, 0.05, 0.05, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.92, 0.12, 0.12, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_BtnGrey_N"]
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
+bg_color = Color(0.1, 0.1, 0.12, 0.8)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4, 0.4, 0.44, 0.8)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_BtnGrey_P"]
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
+bg_color = Color(0.06, 0.06, 0.08, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.28, 0.28, 0.3, 0.7)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_BtnGrey_H"]
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
+bg_color = Color(0.18, 0.18, 0.22, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.6, 0.6, 0.65, 0.95)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_Panel"]
+bg_color = Color(0.06, 0.04, 0.1, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5, 0.08, 0.8, 0.7)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="MainMenu" type="Control" unique_id=776677559]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="AudioManager" type="Node" parent="." unique_id=195795581]
+script = ExtResource("2_audio")
+
+[node name="SubLabel" type="Label" parent="." unique_id=600801707]
+layout_mode = 0
+offset_left = 559.0
+offset_top = 371.0
+offset_right = 1359.0
+offset_bottom = 415.0
+theme_override_colors/font_color = Color(0.5, 0.5, 0.5, 1)
+theme_override_font_sizes/font_size = 26
+text = "How long can you survive?"
+horizontal_alignment = 1
+
+[node name="PlaySoloButton" type="Button" parent="." unique_id=1548470863]
+layout_mode = 0
+offset_left = 660.0
+offset_top = 442.0
+offset_right = 1260.0
+offset_bottom = 524.0
+theme_override_colors/font_color = Color(1, 0.85, 0.85, 1)
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxFlat_BtnRed_N")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_BtnRed_P")
+theme_override_styles/hover = SubResource("StyleBoxFlat_BtnRed_H")
+text = "▶  PLAY"
+
+[node name="SettingsButton" type="Button" parent="." unique_id=1694656797]
+layout_mode = 0
+offset_left = 806.0
+offset_top = 562.0
+offset_right = 1106.0
+offset_bottom = 632.0
+theme_override_colors/font_color = Color(0.72, 0.72, 0.75, 1)
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_BtnGrey_N")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_BtnGrey_P")
+theme_override_styles/hover = SubResource("StyleBoxFlat_BtnGrey_H")
+text = "⚙  SETTINGS"
+
+[node name="SettingsPanel" type="Panel" parent="." unique_id=718983220]
+process_mode = 3
+visible = false
+layout_mode = 0
+offset_left = 420.0
+offset_top = 60.0
+offset_right = 1500.0
+offset_bottom = 960.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_Panel")
+
+[node name="PanelTitle" type="Label" parent="SettingsPanel" unique_id=935197113]
+process_mode = 3
+layout_mode = 0
+offset_left = 20.0
+offset_top = 18.0
+offset_right = 1040.0
+offset_bottom = 68.0
+theme_override_colors/font_color = Color(0.75, 0.75, 0.82, 1)
+theme_override_font_sizes/font_size = 38
+text = "⚙  SETTINGS"
+horizontal_alignment = 1
+
+[node name="Div0" type="ColorRect" parent="SettingsPanel" unique_id=2063724141]
+process_mode = 3
+layout_mode = 0
+offset_left = 40.0
+offset_top = 75.0
+offset_right = 1000.0
+offset_bottom = 77.0
+color = Color(0.45, 0.1, 0.7, 0.45)
+
+[node name="DiffHeader" type="Label" parent="SettingsPanel" unique_id=436728617]
+process_mode = 3
+layout_mode = 0
+offset_left = 30.0
+offset_top = 84.0
+offset_right = 500.0
+offset_bottom = 112.0
+theme_override_colors/font_color = Color(0.9, 0.4, 0.4, 0.85)
+theme_override_font_sizes/font_size = 20
+text = "DIFFICULTY"
+
+[node name="DiffValue" type="Label" parent="SettingsPanel" unique_id=1087016918]
+process_mode = 3
+layout_mode = 0
+offset_left = 520.0
+offset_top = 84.0
+offset_right = 1020.0
+offset_bottom = 112.0
+theme_override_colors/font_color = Color(0.3, 1, 0.45, 1)
+theme_override_font_sizes/font_size = 20
+text = "Normal"
+horizontal_alignment = 2
+
+[node name="EasyBtn" type="Button" parent="SettingsPanel" unique_id=162132472]
+process_mode = 3
+layout_mode = 0
+offset_left = 30.0
+offset_top = 118.0
+offset_right = 260.0
+offset_bottom = 172.0
+theme_override_colors/font_color = Color(0.55, 1, 0.55, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_BtnGrey_N")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_BtnGrey_P")
+theme_override_styles/hover = SubResource("StyleBoxFlat_BtnGrey_H")
+text = "EASY"
+
+[node name="NormalBtn" type="Button" parent="SettingsPanel" unique_id=2032900184]
+process_mode = 3
+layout_mode = 0
+offset_left = 278.0
+offset_top = 118.0
+offset_right = 548.0
+offset_bottom = 172.0
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_BtnGrey_N")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_BtnGrey_P")
+theme_override_styles/hover = SubResource("StyleBoxFlat_BtnGrey_H")
+text = "NORMAL"
+
+[node name="HardBtn" type="Button" parent="SettingsPanel" unique_id=452459620]
+process_mode = 3
+layout_mode = 0
+offset_left = 566.0
+offset_top = 118.0
+offset_right = 796.0
+offset_bottom = 172.0
+theme_override_colors/font_color = Color(1, 0.35, 0.35, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_BtnRed_N")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_BtnRed_P")
+theme_override_styles/hover = SubResource("StyleBoxFlat_BtnRed_H")
+text = "HARD"
+
+[node name="Div1" type="ColorRect" parent="SettingsPanel" unique_id=1223961831]
+process_mode = 3
+layout_mode = 0
+offset_left = 40.0
+offset_top = 184.0
+offset_right = 1000.0
+offset_bottom = 186.0
+color = Color(0.45, 0.1, 0.7, 0.45)
+
+[node name="AudioHeader" type="Label" parent="SettingsPanel" unique_id=1888135111]
+process_mode = 3
+layout_mode = 0
+offset_left = 30.0
+offset_top = 194.0
+offset_right = 500.0
+offset_bottom = 222.0
+theme_override_colors/font_color = Color(0.4, 0.8, 1, 0.85)
+theme_override_font_sizes/font_size = 20
+text = "🔊  AUDIO"
+
+[node name="MasterLabel" type="Label" parent="SettingsPanel" unique_id=1427192153]
+process_mode = 3
+layout_mode = 0
+offset_left = 30.0
+offset_top = 232.0
+offset_right = 210.0
+offset_bottom = 264.0
+theme_override_colors/font_color = Color(0.75, 0.75, 0.8, 1)
+theme_override_font_sizes/font_size = 20
+text = "Master"
+
+[node name="MasterSlider" type="HSlider" parent="SettingsPanel" unique_id=1621087946]
+process_mode = 3
+layout_mode = 0
+offset_left = 220.0
+offset_top = 234.0
+offset_right = 860.0
+offset_bottom = 264.0
+value = 85.0
+
+[node name="MasterValue" type="Label" parent="SettingsPanel" unique_id=1760533997]
+process_mode = 3
+layout_mode = 0
+offset_left = 874.0
+offset_top = 232.0
+offset_right = 1000.0
+offset_bottom = 264.0
+theme_override_colors/font_color = Color(0.75, 0.75, 0.8, 1)
+theme_override_font_sizes/font_size = 20
+text = "85%"
+horizontal_alignment = 2
+
+[node name="MusicLabel" type="Label" parent="SettingsPanel" unique_id=505236331]
+process_mode = 3
+layout_mode = 0
+offset_left = 30.0
+offset_top = 276.0
+offset_right = 210.0
+offset_bottom = 308.0
+theme_override_colors/font_color = Color(0.75, 0.75, 0.8, 1)
+theme_override_font_sizes/font_size = 20
+text = "Music"
+
+[node name="MusicSlider" type="HSlider" parent="SettingsPanel" unique_id=1185250703]
+process_mode = 3
+layout_mode = 0
+offset_left = 220.0
+offset_top = 278.0
+offset_right = 860.0
+offset_bottom = 308.0
+value = 80.0
+
+[node name="MusicValue" type="Label" parent="SettingsPanel" unique_id=1939164474]
+process_mode = 3
+layout_mode = 0
+offset_left = 874.0
+offset_top = 276.0
+offset_right = 1000.0
+offset_bottom = 308.0
+theme_override_colors/font_color = Color(0.75, 0.75, 0.8, 1)
+theme_override_font_sizes/font_size = 20
+text = "80%"
+horizontal_alignment = 2
+
+[node name="SfxLabel" type="Label" parent="SettingsPanel" unique_id=1525609743]
+process_mode = 3
+layout_mode = 0
+offset_left = 30.0
+offset_top = 320.0
+offset_right = 210.0
+offset_bottom = 352.0
+theme_override_colors/font_color = Color(0.75, 0.75, 0.8, 1)
+theme_override_font_sizes/font_size = 20
+text = "SFX"
+
+[node name="SfxSlider" type="HSlider" parent="SettingsPanel" unique_id=2018939192]
+process_mode = 3
+layout_mode = 0
+offset_left = 220.0
+offset_top = 322.0
+offset_right = 860.0
+offset_bottom = 352.0
+value = 90.0
+
+[node name="SfxValue" type="Label" parent="SettingsPanel" unique_id=231877942]
+process_mode = 3
+layout_mode = 0
+offset_left = 874.0
+offset_top = 320.0
+offset_right = 1000.0
+offset_bottom = 352.0
+theme_override_colors/font_color = Color(0.75, 0.75, 0.8, 1)
+theme_override_font_sizes/font_size = 20
+text = "90%"
+horizontal_alignment = 2
+
+[node name="MuteCheck" type="CheckButton" parent="SettingsPanel" unique_id=1915676929]
+process_mode = 3
+layout_mode = 0
+offset_left = 30.0
+offset_top = 364.0
+offset_right = 500.0
+offset_bottom = 406.0
+theme_override_colors/font_color = Color(0.8, 0.8, 0.85, 1)
+theme_override_font_sizes/font_size = 20
+text = "Mute All Audio"
+
+[node name="Div2" type="ColorRect" parent="SettingsPanel" unique_id=1539699732]
+process_mode = 3
+layout_mode = 0
+offset_left = 40.0
+offset_top = 418.0
+offset_right = 1000.0
+offset_bottom = 420.0
+color = Color(0.45, 0.1, 0.7, 0.45)
+
+[node name="DisplayHeader" type="Label" parent="SettingsPanel" unique_id=955669421]
+process_mode = 3
+layout_mode = 0
+offset_left = 30.0
+offset_top = 428.0
+offset_right = 500.0
+offset_bottom = 456.0
+theme_override_colors/font_color = Color(0.4, 0.8, 1, 0.85)
+theme_override_font_sizes/font_size = 20
+text = "🖥  DISPLAY"
+
+[node name="FullscreenCheck" type="CheckButton" parent="SettingsPanel" unique_id=135023506]
+process_mode = 3
+layout_mode = 0
+offset_left = 30.0
+offset_top = 464.0
+offset_right = 500.0
+offset_bottom = 506.0
+theme_override_colors/font_color = Color(0.8, 0.8, 0.85, 1)
+theme_override_font_sizes/font_size = 20
+text = "Fullscreen"
+
+[node name="FpsCheck" type="CheckButton" parent="SettingsPanel" unique_id=579606171]
+process_mode = 3
+layout_mode = 0
+offset_left = 30.0
+offset_top = 514.0
+offset_right = 500.0
+offset_bottom = 556.0
+theme_override_colors/font_color = Color(0.8, 0.8, 0.85, 1)
+theme_override_font_sizes/font_size = 20
+text = "Show FPS Counter"
+
+[node name="Div3" type="ColorRect" parent="SettingsPanel" unique_id=1388874947]
+process_mode = 3
+layout_mode = 0
+offset_left = 40.0
+offset_top = 566.0
+offset_right = 1000.0
+offset_bottom = 568.0
+color = Color(0.45, 0.1, 0.7, 0.45)
+
+[node name="ResetLabel" type="Label" parent="SettingsPanel" unique_id=673227330]
+process_mode = 3
+layout_mode = 0
+offset_left = 30.0
+offset_top = 576.0
+offset_right = 700.0
+offset_bottom = 604.0
+theme_override_colors/font_color = Color(0.45, 0.45, 0.5, 0.8)
+theme_override_font_sizes/font_size = 17
+text = "Reset all settings to default"
+
+[node name="ResetBtn" type="Button" parent="SettingsPanel" unique_id=1832123498]
+process_mode = 3
+layout_mode = 0
+offset_left = 714.0
+offset_top = 572.0
+offset_right = 1000.0
+offset_bottom = 610.0
+theme_override_colors/font_color = Color(0.9, 0.4, 0.4, 1)
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("StyleBoxFlat_BtnGrey_N")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_BtnGrey_P")
+theme_override_styles/hover = SubResource("StyleBoxFlat_BtnGrey_H")
+text = "Reset"
+
+[node name="CloseBtn" type="Button" parent="SettingsPanel" unique_id=990008999]
+process_mode = 3
+layout_mode = 0
+offset_left = 250.0
+offset_top = 630.0
+offset_right = 790.0
+offset_bottom = 698.0
+theme_override_colors/font_color = Color(0.72, 0.72, 0.75, 1)
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_BtnGrey_N")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_BtnGrey_P")
+theme_override_styles/hover = SubResource("StyleBoxFlat_BtnGrey_H")
+text = "✓  SAVE & CLOSE"

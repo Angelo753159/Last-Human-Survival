@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://PerkMachine.cs" id="1_pm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(80, 100)
+
+[node name="PerkMachine" type="Area2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_pm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1")
